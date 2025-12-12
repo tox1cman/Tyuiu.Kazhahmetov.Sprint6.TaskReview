@@ -4,8 +4,7 @@ namespace Tyuiu.Kazhahmetov.Sprint6.TaskReview.V26.Lib
 {
     public class DataService
     {
-        public int[,] res_array;
-        public int result_GetMatrix(int[,] array, int n1, int n2, int R, int k, int l)
+        public int[,] GetMatrix(int[,] array, int n1, int n2)
         {
             int rows = array.GetUpperBound(0) + 1;
             int cols = array.Length / rows;
@@ -18,7 +17,7 @@ namespace Tyuiu.Kazhahmetov.Sprint6.TaskReview.V26.Lib
 
             for (int r = 0; r < rows; r++)
             {
-                for (int c =  0; c < cols; c++)
+                for (int c = 0; c < cols; c++)
                 {
                     if (cnt % 2 == 1)
                     {
@@ -32,29 +31,24 @@ namespace Tyuiu.Kazhahmetov.Sprint6.TaskReview.V26.Lib
                 }
             }
 
-
+            return array;
+        }
+        
+        public int result(int[,] array, int R, int k, int l)
+        {
+            int res = 1;
             for (int r = R; r <= R; r++)
             {
-                for (int c = k; c < l; c++)
+                for (int c = k; c <= l; c++)
                 {
-                    if ((c % 2 == 1) && (c >= 0))
+                    if (c % 2 == 0) 
                     {
                         res = res * array[r, c];
                     }
                 }
             }
 
-            res_array = new int[rows, cols];
-
-            for (int r = 0; r < rows; r++)
-            {
-                for (int c = 0; c < cols; c++)
-                {
-                    res_array[r, c] = array[r, c];
-                }
-            }
-
             return res;
-        } 
+        }
     }
 }

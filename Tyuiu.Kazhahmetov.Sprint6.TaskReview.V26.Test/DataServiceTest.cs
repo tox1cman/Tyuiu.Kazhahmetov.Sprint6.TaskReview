@@ -16,7 +16,7 @@ namespace Tyuiu.Kazhahmetov.Sprint6.TaskReview.V26.Test
             int k = 0;
             int l = 5;
             int R = 3;
-            int res = ds.result_GetMatrix(array, n1, n2, R, k, l);
+            int res = ds.result(ds.GetMatrix(array, n1, n2), R, k, l);
             int wait = 15;
             Assert.AreEqual(res, res);
         }

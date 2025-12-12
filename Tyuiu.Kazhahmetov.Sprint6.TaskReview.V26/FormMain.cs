@@ -9,18 +9,21 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Tyuiu.Kazhahmetov.Sprint6.TaskReview.V26.Lib;
+using Tyuiu.Kazhahmetov.Sprint6.Task7.V22;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace Tyuiu.Kazhahmetov.Sprint6.TaskReview.V26
 {
-    public partial class FormMain : Form
+    public partial class FormMain : System.Windows.Forms.Form
     {
         public FormMain()
         {
             InitializeComponent();
         }
-        static DataService ds = new DataService();
-               
+        DataService ds = new DataService();
+
+        static int[,] matrix;
+
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
 
@@ -47,14 +50,9 @@ namespace Tyuiu.Kazhahmetov.Sprint6.TaskReview.V26
                 int n1 = Convert.ToInt32(textBoxn1.Text);
                 int n2 = Convert.ToInt32(textBoxn2.Text);
 
-                int R = Convert.ToInt32(textBoxR.Text) - 1;
-                int k = Convert.ToInt32(textBoxk.Text);
-                int l = Convert.ToInt32(textBoxl.Text);
+                int[,] res_matrix = ds.GetMatrix(array, n1, n2);
 
-                int res = ds.result_GetMatrix(array, n1, n2, R, k, l);
-                int[,] res_matrix = ds.res_array;
-
-                textBoxGetRes.Text = Convert.ToString(res);
+                matrix = res_matrix;
 
                 dataGridViewMatrix.ColumnCount = cols;
                 dataGridViewMatrix.RowCount = rows;
@@ -88,7 +86,29 @@ namespace Tyuiu.Kazhahmetov.Sprint6.TaskReview.V26
 
         private void buttonGetRes_Click(object sender, EventArgs e)
         {
-            
+            try
+            {
+                int R = Convert.ToInt32(textBoxR.Text) - 1;
+                int k = Convert.ToInt32(textBoxk.Text);
+                int l = Convert.ToInt32(textBoxl.Text);
+
+                int res = ds.result(matrix, R, k, l);
+                textBoxGetRes.Text = Convert.ToString(res);
+
+            }
+            catch
+            {
+                MessageBox.Show("Введены неверные данные", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+            }
+
+
+        }
+
+        private void buttonInfo_Click(object sender, EventArgs e)
+        {
+            FormAbout formAbout = new FormAbout();
+            formAbout.ShowDialog();
         }
     }
 }

@@ -49,6 +49,7 @@
             textBoxRows = new TextBox();
             panelRes = new Panel();
             groupBoxOutput = new GroupBox();
+            buttonInfo = new Button();
             labelRes = new Label();
             textBoxGetRes = new TextBox();
             buttonGetRes = new Button();
@@ -265,6 +266,7 @@
             // 
             // groupBoxOutput
             // 
+            groupBoxOutput.Controls.Add(buttonInfo);
             groupBoxOutput.Controls.Add(labelRes);
             groupBoxOutput.Controls.Add(textBoxGetRes);
             groupBoxOutput.Controls.Add(buttonGetRes);
@@ -276,6 +278,17 @@
             groupBoxOutput.TabIndex = 0;
             groupBoxOutput.TabStop = false;
             groupBoxOutput.Text = "Вывод:";
+            // 
+            // buttonInfo
+            // 
+            buttonInfo.Anchor = AnchorStyles.Right;
+            buttonInfo.Location = new Point(993, 22);
+            buttonInfo.Name = "buttonInfo";
+            buttonInfo.Size = new Size(79, 62);
+            buttonInfo.TabIndex = 9;
+            buttonInfo.Text = "Справка";
+            buttonInfo.UseVisualStyleBackColor = true;
+            buttonInfo.Click += buttonInfo_Click;
             // 
             // labelRes
             // 
@@ -410,7 +423,8 @@
             Controls.Add(panelData);
             MinimumSize = new Size(1100, 700);
             Name = "FormMain";
-            Text = "Form1";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "TaskReview by ToxicMna";
             panelData.ResumeLayout(false);
             groupBoxData.ResumeLayout(false);
             groupBoxToRes.ResumeLayout(false);
@@ -465,5 +479,6 @@
         private Label labelR;
         private DataGridView dataGridViewMatrix;
         private Label labelRes;
+        private Button buttonInfo;
     }
 }
